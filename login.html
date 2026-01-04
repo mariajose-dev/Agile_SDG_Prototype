@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - NutriTrack</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Global Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🥗</span>
+                NutriTrack
+            </a>
+
+            <button class="menu-toggle" id="menuToggle">
+                ☰
+            </button>
+
+            <nav class="nav" id="mainNav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="log-meal.html" class="nav-link">Log Meal</a>
+                <a href="nutrition.html" class="nav-link">Nutrition</a>
+                <a href="suggestions.html" class="nav-link">Suggestions</a>
+                <a href="history.html" class="nav-link">History</a>
+            </nav>
+
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="signup.html" class="btn btn-secondary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Section -->
+    <section class="section">
+        <div class="container">
+            <div style="max-width: 500px; margin: 0 auto;">
+                <div class="card animate-fade-in">
+                    <div class="text-center mb-4">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">🔐</div>
+                        <h1 style="color: var(--primary-green); margin-bottom: 0.5rem;">Login to NutriTrack</h1>
+                        <p style="color: var(--text-light);">Welcome back! Track your nutrition journey</p>
+                    </div>
+
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" id="email" class="form-input" placeholder="your.email@example.com"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" id="password" class="form-input" placeholder="Enter your password"
+                                required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;">
+                            Login
+                        </button>
+
+                        <p class="text-center mt-4" style="color: var(--text-light);">
+                            Don't have an account?
+                            <a href="signup.html"
+                                style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Sign
+                                up</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        style="background: var(--dark-gray); color: var(--white); padding: 2rem 0; text-align: center; margin-top: 4rem;">
+        <div class="container">
+            <p style="margin: 0; color: rgba(255,255,255,0.8);">© 2026 NutriTrack - Your Daily Nutrition Companion</p>
+            <p style="margin: 0.5rem 0 0 0; font-size: 0.875rem; color: rgba(255,255,255,0.6);">Made with ❤️ for Kerala
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Meal - NutriTrack</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Global Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🥗</span>
+                NutriTrack
+            </a>
+
+            <button class="menu-toggle" id="menuToggle">
+                ☰
+            </button>
+
+            <nav class="nav" id="mainNav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="log-meal.html" class="nav-link active">Log Meal</a>
+                <a href="nutrition.html" class="nav-link">Nutrition</a>
+                <a href="suggestions.html" class="nav-link">Suggestions</a>
+                <a href="history.html" class="nav-link">History</a>
+            </nav>
+
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="signup.html" class="btn btn-secondary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Log Meal Section -->
+    <section class="section">
+        <div class="container">
+            <div style="max-width: 700px; margin: 0 auto;">
+                <div class="text-center mb-5">
+                    <h1 style="color: var(--primary-green);">Log Your Meal</h1>
+                    <p style="color: var(--text-light); font-size: 1.125rem;">Track what you eat and build healthier
+                        habits</p>
+                </div>
+
+                <div class="card animate-fade-in">
+                    <form id="mealForm">
+                        <div class="form-group">
+                            <label for="foodName" class="form-label">What did you eat?</label>
+                            <input type="text" id="foodName" class="form-input"
+                                placeholder="e.g., Puttu with Kadala Curry, Idli & Sambar, Appam & Stew" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Meal Type</label>
+                            <div class="grid grid-3">
+                                <label class="meal-type-card">
+                                    <input type="radio" name="mealType" value="Breakfast" required
+                                        style="display: none;">
+                                    <div class="meal-card" data-type="breakfast">
+                                        <div class="meal-icon">🌅</div>
+                                        <div class="meal-name">Breakfast</div>
+                                    </div>
+                                </label>
+
+                                <label class="meal-type-card">
+                                    <input type="radio" name="mealType" value="Lunch" required style="display: none;">
+                                    <div class="meal-card" data-type="lunch">
+                                        <div class="meal-icon">☀️</div>
+                                        <div class="meal-name">Lunch</div>
+                                    </div>
+                                </label>
+
+                                <label class="meal-type-card">
+                                    <input type="radio" name="mealType" value="Dinner" required style="display: none;">
+                                    <div class="meal-card" data-type="dinner">
+                                        <div class="meal-icon">🌙</div>
+                                        <div class="meal-name">Dinner</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mealDate" class="form-label">When did you eat?</label>
+                            <input type="date" id="mealDate" class="form-input" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;">
+                            Log Meal 🍽️
+                        </button>
+                    </form>
+
+                    <div id="successMessage"
+                        style="display: none; margin-top: 1.5rem; padding: 1rem; background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(129, 199, 132, 0.1) 100%); border-radius: var(--radius-md); text-align: center;">
+                        <p style="color: var(--primary-green); font-weight: 600; margin: 0;">✅ Meal logged successfully!
+                        </p>
+                        <p style="color: var(--text-light); font-size: 0.9rem; margin: 0.5rem 0 0 0;">
+                            View your <a href="history.html" style="color: var(--primary-green); font-weight: 600;">meal
+                                history</a> or
+                            <a href="nutrition.html" style="color: var(--primary-green); font-weight: 600;">check
+                                nutrition</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Quick Add Suggestions -->
+                <div class="mt-5">
+                    <h3 style="color: var(--primary-green); margin-bottom: 1.5rem;">Quick Add - Popular Kerala Meals
+                    </h3>
+                    <div class="grid grid-2">
+                        <div class="card card-colorful quick-meal" style="cursor: pointer; transition: all 0.3s ease;">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <div style="font-size: 2.5rem;">🥘</div>
+                                <div>
+                                    <h4 style="color: var(--primary-green); margin: 0;">Idli & Sambar</h4>
+                                    <p style="font-size: 0.875rem; margin: 0; color: var(--text-light);">Traditional
+                                        breakfast</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card card-colorful quick-meal" style="cursor: pointer; transition: all 0.3s ease;">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <div style="font-size: 2.5rem;">🍚</div>
+                                <div>
+                                    <h4 style="color: var(--primary-orange); margin: 0;">Puttu & Kadala</h4>
+                                    <p style="font-size: 0.875rem; margin: 0; color: var(--text-light);">Morning special
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card card-colorful quick-meal" style="cursor: pointer; transition: all 0.3s ease;">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <div style="font-size: 2.5rem;">🥞</div>
+                                <div>
+                                    <h4 style="color: var(--primary-blue); margin: 0;">Appam & Stew</h4>
+                                    <p style="font-size: 0.875rem; margin: 0; color: var(--text-light);">Delicious
+                                        dinner</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card card-colorful quick-meal" style="cursor: pointer; transition: all 0.3s ease;">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <div style="font-size: 2.5rem;">🫓</div>
+                                <div>
+                                    <h4 style="color: var(--accent-pink); margin: 0;">Dosa & Chutney</h4>
+                                    <p style="font-size: 0.875rem; margin: 0; color: var(--text-light);">Crispy favorite
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        style="background: var(--dark-gray); color: var(--white); padding: 2rem 0; text-align: center; margin-top: 4rem;">
+        <div class="container">
+            <p style="margin: 0; color: rgba(255,255,255,0.8);">© 2026 NutriTrack - Your Daily Nutrition Companion</p>
+            <p style="margin: 0.5rem 0 0 0; font-size: 0.875rem; color: rgba(255,255,255,0.6);">Made with ❤️ for Kerala
+            </p>
+        </div>
+    </footer>
+
+    <style>
+        .meal-card {
+            background: white;
+            border: 3px solid #E0E0E0;
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .meal-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .meal-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .meal-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        input[type="radio"]:checked+.meal-card {
+            border-color: var(--primary-green);
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(129, 199, 132, 0.1) 100%);
+            box-shadow: var(--shadow-md);
+        }
+
+        input[type="radio"]:checked+.meal-card .meal-name {
+            color: var(--primary-green);
+        }
+
+        .quick-meal:hover {
+            transform: translateY(-2px) scale(1.02);
+        }
+    </style>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

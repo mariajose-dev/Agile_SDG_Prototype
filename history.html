@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meal History - NutriTrack</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Global Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🥗</span>
+                NutriTrack
+            </a>
+
+            <button class="menu-toggle" id="menuToggle">
+                ☰
+            </button>
+
+            <nav class="nav" id="mainNav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="log-meal.html" class="nav-link">Log Meal</a>
+                <a href="nutrition.html" class="nav-link">Nutrition</a>
+                <a href="suggestions.html" class="nav-link">Suggestions</a>
+                <a href="history.html" class="nav-link active">History</a>
+            </nav>
+
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="signup.html" class="btn btn-secondary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- History Section -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h1 style="color: var(--primary-green);">Your Meal History</h1>
+                <p style="color: var(--text-light); font-size: 1.125rem;">Track your eating patterns and stay motivated
+                </p>
+            </div>
+
+            <!-- Date Filter -->
+            <div style="max-width: 800px; margin: 0 auto 3rem auto;">
+                <div class="card">
+                    <div class="grid grid-2">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="startDate" class="form-label">From Date</label>
+                            <input type="date" id="startDate" class="form-input">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="endDate" class="form-label">To Date</label>
+                            <input type="date" id="endDate" class="form-input">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="filterMeals()">
+                        Filter Meals
+                    </button>
+                </div>
+            </div>
+
+            <!-- Calendar View Summary -->
+            <div class="mb-5">
+                <h2 style="color: var(--primary-orange); margin-bottom: 2rem; text-align: center;">📅 This Week's
+                    Overview</h2>
+
+                <div class="grid grid-4">
+                    <div class="card text-center"
+                        style="background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(129, 199, 132, 0.1) 100%);">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">✅</div>
+                        <h3 style="color: var(--primary-green); margin-bottom: 0.25rem;">12</h3>
+                        <p style="color: var(--text-light); margin: 0; font-size: 0.9rem;">Meals Logged</p>
+                    </div>
+
+                    <div class="card text-center"
+                        style="background: linear-gradient(135deg, rgba(255, 152, 0, 0.1) 0%, rgba(255, 183, 77, 0.1) 100%);">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">🌅</div>
+                        <h3 style="color: var(--primary-orange); margin-bottom: 0.25rem;">5</h3>
+                        <p style="color: var(--text-light); margin: 0; font-size: 0.9rem;">Breakfasts</p>
+                    </div>
+
+                    <div class="card text-center"
+                        style="background: linear-gradient(135deg, rgba(33, 150, 243, 0.1) 0%, rgba(100, 181, 246, 0.1) 100%);">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">☀️</div>
+                        <h3 style="color: var(--primary-blue); margin-bottom: 0.25rem;">4</h3>
+                        <p style="color: var(--text-light); margin: 0; font-size: 0.9rem;">Lunches</p>
+                    </div>
+
+                    <div class="card text-center"
+                        style="background: linear-gradient(135deg, rgba(233, 30, 99, 0.1) 0%, rgba(240, 98, 146, 0.1) 100%);">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">🌙</div>
+                        <h3 style="color: var(--accent-pink); margin-bottom: 0.25rem;">3</h3>
+                        <p style="color: var(--text-light); margin: 0; font-size: 0.9rem;">Dinners</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Meal History List -->
+            <div>
+                <h2 style="color: var(--primary-green); margin-bottom: 2rem;">Recent Meals</h2>
+
+                <div id="mealsList">
+                    <!-- Sample Meal Entry -->
+                    <div class="card mb-3 animate-fade-in">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 1rem;">
+                            <div style="flex: 1;">
+                                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                                    <span style="font-size: 2rem;">🌅</span>
+                                    <div>
+                                        <h3 style="margin: 0; color: var(--primary-green);">Puttu with Kadala Curry</h3>
+                                        <p style="margin: 0; color: var(--text-light); font-size: 0.9rem;">
+                                            <strong>Breakfast</strong> • January 4, 2026
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+                                    View Nutrition
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3 animate-fade-in">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 1rem;">
+                            <div style="flex: 1;">
+                                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                                    <span style="font-size: 2rem;">☀️</span>
+                                    <div>
+                                        <h3 style="margin: 0; color: var(--primary-orange);">Rice with Sambar & Thoran
+                                        </h3>
+                                        <p style="margin: 0; color: var(--text-light); font-size: 0.9rem;">
+                                            <strong>Lunch</strong> • January 4, 2026
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+                                    View Nutrition
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3 animate-fade-in">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 1rem;">
+                            <div style="flex: 1;">
+                                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                                    <span style="font-size: 2rem;">🌙</span>
+                                    <div>
+                                        <h3 style="margin: 0; color: var(--primary-blue);">Appam with Vegetable Stew
+                                        </h3>
+                                        <p style="margin: 0; color: var(--text-light); font-size: 0.9rem;">
+                                            <strong>Dinner</strong> • January 3, 2026
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+                                    View Nutrition
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3 animate-fade-in">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 1rem;">
+                            <div style="flex: 1;">
+                                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                                    <span style="font-size: 2rem;">🌅</span>
+                                    <div>
+                                        <h3 style="margin: 0; color: var(--primary-green);">Idli with Sambar & Chutney
+                                        </h3>
+                                        <p style="margin: 0; color: var(--text-light); font-size: 0.9rem;">
+                                            <strong>Breakfast</strong> • January 3, 2026
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+                                    View Nutrition
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3 animate-fade-in">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 1rem;">
+                            <div style="flex: 1;">
+                                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                                    <span style="font-size: 2rem;">🌙</span>
+                                    <div>
+                                        <h3 style="margin: 0; color: var(--accent-pink);">Dosa with Coconut Chutney</h3>
+                                        <p style="margin: 0; color: var(--text-light); font-size: 0.9rem;">
+                                            <strong>Dinner</strong> • January 2, 2026
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+                                    View Nutrition
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty State (hidden when meals exist) -->
+                <div id="emptyState" style="display: none; text-align: center; padding: 4rem 0;">
+                    <div style="font-size: 5rem; margin-bottom: 1rem; opacity: 0.3;">📝</div>
+                    <h3 style="color: var(--text-light); margin-bottom: 1rem;">No meals logged yet</h3>
+                    <p style="color: var(--text-light); margin-bottom: 2rem;">Start tracking your nutrition journey
+                        today!</p>
+                    <a href="log-meal.html" class="btn btn-primary">Log Your First Meal</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        style="background: var(--dark-gray); color: var(--white); padding: 2rem 0; text-align: center; margin-top: 4rem;">
+        <div class="container">
+            <p style="margin: 0; color: rgba(255,255,255,0.8);">© 2026 NutriTrack - Your Daily Nutrition Companion</p>
+            <p style="margin: 0.5rem 0 0 0; font-size: 0.875rem; color: rgba(255,255,255,0.6);">Made with ❤️ for Kerala
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Set default dates
+        const today = new Date();
+        const weekAgo = new Date(today);
+        weekAgo.setDate(today.getDate() - 7);
+
+        document.getElementById('endDate').valueAsDate = today;
+        document.getElementById('startDate').valueAsDate = weekAgo;
+
+        function filterMeals() {
+            // This would filter meals based on date range
+            // For now, just show an alert
+            alert('Filtering meals from ' + document.getElementById('startDate').value + ' to ' + document.getElementById('endDate').value);
+        }
+    </script>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

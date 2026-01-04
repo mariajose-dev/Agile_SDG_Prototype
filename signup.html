@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - NutriTrack</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Global Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🥗</span>
+                NutriTrack
+            </a>
+
+            <button class="menu-toggle" id="menuToggle">
+                ☰
+            </button>
+
+            <nav class="nav" id="mainNav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="log-meal.html" class="nav-link">Log Meal</a>
+                <a href="nutrition.html" class="nav-link">Nutrition</a>
+                <a href="suggestions.html" class="nav-link">Suggestions</a>
+                <a href="history.html" class="nav-link">History</a>
+            </nav>
+
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="signup.html" class="btn btn-secondary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Signup Section -->
+    <section class="section">
+        <div class="container">
+            <div style="max-width: 600px; margin: 0 auto;">
+                <div class="card animate-fade-in">
+                    <div class="text-center mb-4">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+                        <h1 style="color: var(--primary-green); margin-bottom: 0.5rem;">Create Your NutriTrack Account
+                        </h1>
+                        <p style="color: var(--text-light);">Start your journey to healthier eating today!</p>
+                    </div>
+
+                    <form id="signupForm">
+                        <div class="form-group">
+                            <label for="fullName" class="form-label">Full Name</label>
+                            <input type="text" id="fullName" class="form-input" placeholder="Enter your full name"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" id="email" class="form-input" placeholder="your.email@example.com"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" id="password" class="form-input"
+                                placeholder="Create a strong password" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <div class="input-with-prefix">
+                                <span class="input-prefix">+91</span>
+                                <input type="tel" id="phone" class="form-input" placeholder="9876543210"
+                                    pattern="[0-9]{10}" required>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label for="bloodGroup" class="form-label">Blood Group</label>
+                                <select id="bloodGroup" class="form-select" required>
+                                    <option value="">Select Blood Group</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="city" class="form-label">City</label>
+                                <select id="city" class="form-select" required>
+                                    <option value="">Select City</option>
+                                    <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+                                    <option value="Kochi">Kochi</option>
+                                    <option value="Kozhikode">Kozhikode</option>
+                                    <option value="Thrissur">Thrissur</option>
+                                    <option value="Kollam">Kollam</option>
+                                    <option value="Palakkad">Palakkad</option>
+                                    <option value="Alappuzha">Alappuzha</option>
+                                    <option value="Kannur">Kannur</option>
+                                    <option value="Kottayam">Kottayam</option>
+                                    <option value="Malappuram">Malappuram</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label for="state" class="form-label">State</label>
+                                <input type="text" id="state" class="form-input" value="Kerala" readonly
+                                    style="background-color: #F5F5F5; cursor: not-allowed;">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="country" class="form-label">Country</label>
+                                <input type="text" id="country" class="form-input" value="India" readonly
+                                    style="background-color: #F5F5F5; cursor: not-allowed;">
+                            </div>
+                        </div>
+
+                        <div
+                            style="background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(255, 152, 0, 0.1) 100%); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1.5rem;">
+                            <p style="font-size: 0.875rem; color: var(--text-dark); margin: 0; font-style: italic;">
+                                ℹ️ <strong>Privacy Note:</strong> Information is used only for personalized nutrition
+                                guidance
+                            </p>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            Create Account
+                        </button>
+
+                        <p class="text-center mt-4" style="color: var(--text-light);">
+                            Already have an account?
+                            <a href="login.html"
+                                style="color: var(--primary-green); font-weight: 600; text-decoration: none;">Login</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        style="background: var(--dark-gray); color: var(--white); padding: 2rem 0; text-align: center; margin-top: 4rem;">
+        <div class="container">
+            <p style="margin: 0; color: rgba(255,255,255,0.8);">© 2026 NutriTrack - Your Daily Nutrition Companion</p>
+            <p style="margin: 0.5rem 0 0 0; font-size: 0.875rem; color: rgba(255,255,255,0.6);">Made with ❤️ for Kerala
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
